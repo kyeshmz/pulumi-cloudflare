@@ -330,3 +330,13 @@ func TestRuleSetNonEmptyRulesUpgrade(t *testing.T) {
 		})
 	}
 }
+
+// TODO: destroy fails with "missing required key_id parameter" (key_id is never
+// populated from the create response) and the create response's API token never
+// lands in state (the provider decodes `key`, the API returns `secret`).
+func TestCallsTurnApp(t *testing.T) {
+	t.Skip()
+	pt := testProgram(t, "test-programs/calls_turn_app")
+	pt.Up(t)
+	pt.Destroy(t)
+}

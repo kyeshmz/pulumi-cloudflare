@@ -1,0 +1,16 @@
+runtime: yaml
+name: calls-turn-app
+description: Reproduction of the CallsTurnApp defects (see the PR description).
+config:
+  cloudflare-account-id:
+    type: string
+resources:
+  turnKey:
+    type: cloudflare:CallsTurnApp
+    properties:
+      accountId: ${cloudflare-account-id}
+      name: calls-turn-app-repro
+outputs:
+  uid: ${turnKey.uid}
+  keyId: ${turnKey.keyId}
+  key: ${turnKey.key}
